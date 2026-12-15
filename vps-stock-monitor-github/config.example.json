@@ -1,0 +1,110 @@
+{
+  "enabled": true,
+  "request_timeout_seconds": 15,
+  "actions": {
+    "add_to_cart_enabled": true,
+    "create_ticket_enabled": true,
+    "action_cooldown_hours": 24,
+    "default_ticket_dept_id": "1",
+    "ticket_urgency": "Medium",
+    "ticket_subject_template": "Pre-sales stock inquiry: {plan_name}",
+    "ticket_message_template": "Hello, I added {plan_name} ({price}) to my cart via {plan_url}. Could you confirm stock availability and billing terms? Thanks."
+  },
+  "notifications": {
+    "notify_on_restock": true,
+    "notify_on_price_change": true,
+    "notify_on_ticket_created": true,
+    "bark": {
+      "enabled": true,
+      "base_url": "https://api.day.app",
+      "device_key": "YOUR_BARK_KEY",
+      "device_key_env": "BARK_DEVICE_KEY",
+      "group": "VPSMonitor",
+      "sound": "bell"
+    }
+  },
+  "whmcs_accounts": {
+    "racknerd": {
+      "email": "",
+      "password": "",
+      "email_env": "RACKNERD_EMAIL",
+      "password_env": "RACKNERD_PASSWORD"
+    },
+    "dmit": {
+      "email": "",
+      "password": "",
+      "email_env": "DMIT_EMAIL",
+      "password_env": "DMIT_PASSWORD"
+    },
+    "bandwagon_host": {
+      "email": "",
+      "password": "",
+      "email_env": "BWH_EMAIL",
+      "password_env": "BWH_PASSWORD"
+    }
+  },
+  "targets": [
+    {
+      "id": "racknerd-under-20",
+      "name": "RackNerd $20 以下特价机型",
+      "provider": "RackNerd",
+      "type": "racknerd_specials",
+      "enabled": true,
+      "url": "https://www.racknerd.com/specials/",
+      "whmcs_base_url": "https://my.racknerd.com/",
+      "max_price": 20.0,
+      "price_op": "lt",
+      "billing_cycle": null,
+      "plan_keywords": [],
+      "verify_cart_links": true,
+      "max_cart_checks": 8,
+      "ticket_dept_id": "1"
+    },
+    {
+      "id": "dmit-eyeball-tiny",
+      "name": "DMIT Eyeball TINY (1C/2G/20G/1500G/2Gbps $11.90/Mo)",
+      "provider": "DMIT",
+      "type": "whmcs_cart",
+      "enabled": true,
+      "url": "https://www.dmit.io/cart.php",
+      "whmcs_base_url": "https://www.dmit.io/",
+      "max_price": 11.90,
+      "price_op": "lte",
+      "billing_cycle": "monthly",
+      "required_keywords": ["TINY"],
+      "plan_keywords": ["Eyeball", "EB", "LAX.EB.TINY", "2GB", "1500GB", "2Gbps"],
+      "ticket_dept_id": "1",
+      "notes": "建议替换为 DMIT Eyeball 分组或单品实际链接 (cart.php?gid=... 或 cart.php?a=add&pid=...)。"
+    },
+    {
+      "id": "dmit-annual-under-40",
+      "name": "DMIT 年付低于 $40 机型",
+      "provider": "DMIT",
+      "type": "whmcs_cart",
+      "enabled": true,
+      "url": "https://www.dmit.io/cart.php",
+      "whmcs_base_url": "https://www.dmit.io/",
+      "max_price": 40.0,
+      "price_op": "lt",
+      "billing_cycle": "yearly",
+      "required_keywords": [],
+      "plan_keywords": ["Eyeball", "EB", "WEE", "PVM"],
+      "ticket_dept_id": "1"
+    },
+    {
+      "id": "bandwagonhost-annual-under-50",
+      "name": "Bandwagon Host 年付低于 $50 机型",
+      "provider": "Bandwagon Host",
+      "type": "whmcs_cart",
+      "enabled": true,
+      "url": "https://bwh81.net/cart.php",
+      "whmcs_base_url": "https://bwh81.net/",
+      "max_price": 50.0,
+      "price_op": "lt",
+      "billing_cycle": "yearly",
+      "required_keywords": [],
+      "plan_keywords": [],
+      "ticket_dept_id": "1"
+    }
+  ]
+}
