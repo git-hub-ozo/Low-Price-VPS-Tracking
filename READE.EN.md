@@ -33,17 +33,6 @@ You can control switches at any time via `config.json` or CLI arguments:
   - `notifications.notify_on_price_change`
   - `notifications.notify_on_ticket_created`
 
-## Pushing to GitHub
-
-```bash
-cd /home/z/.gemini/antigravity/scratch/vps-stock-monitor
-git remote add origin https://github.com/<your-username>/vps-stock-monitor.git
-git branch -M main
-git push -u origin main
-```
-
-*(Note: `config.json`, `state.json`, `monitor.log`, and `*.tar.gz` are already included in `.gitignore`, ensuring your passwords and Bark keys will not be pushed to GitHub.)*
-
 ## Deploying on a VPS (Hourly Checks)
 
 **Option A: Clone from GitHub**
