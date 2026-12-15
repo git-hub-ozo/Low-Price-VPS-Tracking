@@ -1,4 +1,4 @@
-# VPS Hourly Stock & Price Monitor (`vps-stock-monitor`)
+#low price VPS tracking
 
 纯 Python 3 标准库实现（无第三方依赖），用于每小时自动扫描指定低价 VPS 的库存与价格变动，并在满足条件时尝试加入 WHMCS 购物车、创建工单，以及通过 **Bark** 发送通知。
 
