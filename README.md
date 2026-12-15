@@ -33,17 +33,6 @@
   - `notifications.notify_on_price_change`
   - `notifications.notify_on_ticket_created`
 
-## 上传到 GitHub
-
-```bash
-cd /home/z/.gemini/antigravity/scratch/vps-stock-monitor
-git remote add origin https://github.com/<你的用户名>/vps-stock-monitor.git
-git branch -M main
-git push -u origin main
-```
-
-（注意：`config.json`、`state.json`、`monitor.log` 和 `*.tar.gz` 已写入 `.gitignore`，不会把你的密码和 Bark Key 推送到 GitHub。）
-
 ## 在 VPS 上拉取并一键部署（每小时检测）
 
 方式 A：通过 GitHub 仓库拉取：
